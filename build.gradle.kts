@@ -6,6 +6,7 @@ plugins {
     id("io.papermc.paperweight.userdev") version "2.0.0-beta.24"
     id("java")
     id("io.papermc.hangar-publish-plugin") version "0.1.4"
+    id("xyz.jpenilla.run-paper") version "3.1.0"
 }
 
 group = "me.eccentric_nz"
@@ -170,6 +171,9 @@ allprojects {
 }
 
 tasks {
+    runServer {
+        minecraftVersion(project.property("paperVersion") as String)
+    }
     compileJava {
         options.release = 25
     }
